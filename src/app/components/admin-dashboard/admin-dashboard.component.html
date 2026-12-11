@@ -1,0 +1,37 @@
+<div class="admin-layout">
+  <app-admin-sidebar #sidebar></app-admin-sidebar>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <button class="sidebar-burger" (click)="sidebar.toggleSidebar()" aria-label="Menu">☰</button>
+      <h1>Tableau de bord administrateur</h1>
+      <p>Bienvenue, {{ user?.fullName }} ({{ user?.role | titlecase }})</p>
+    </header>
+
+    <div class="stats-grid" *ngIf="!loading; else loader">
+      <div class="stat-card">
+        <span class="stat-label">Produits en catalogue</span>
+        <span class="stat-value">{{ productCount }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Utilisateurs enregistrés</span>
+        <span class="stat-value">{{ userCount }}</span>
+      </div>
+    </div>
+
+    <div class="admin-actions">
+      <a routerLink="/admin/products" class="btn btn-primary">Gérer les produits</a>
+      <a routerLink="/admin/users" class="btn btn-outline">Voir les utilisateurs</a>
+    </div>
+
+    <div class="info-box" *ngIf="!loading">
+      <p><strong>Rôle :</strong> Administrateur. Vous pouvez ajouter, modifier et supprimer des produits, et consulter la liste des utilisateurs.</p>
+    </div>
+
+    <ng-template #loader>
+      <p class="chargement">Chargement du tableau de bord...</p>
+    </ng-template>
+  </main>
+
+  <div class="sidebar-backdrop" [class.visible]="sidebar.isSidebarOpen" (click)="sidebar.closeSidebar()"></div>
+</div>

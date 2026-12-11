@@ -1,0 +1,99 @@
+/* Profile page */
+.section {
+  padding: 2.5rem 1.5rem;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: 2rem;
+  color: #3e2723;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.profile-card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.75rem;
+}
+
+.profile-field {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.profile-field:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.value {
+  font-size: 1rem;
+  color: #3e2723;
+  font-weight: 600;
+}
+
+.badge {
+  background: #efebe9;
+  color: #5d4037;
+  padding: 0.15rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.profile-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.empty {
+  text-align: center;
+  color: #666;
+  padding: 3rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #5d4037;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #3e2723;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #5d4037;
+  border-color: #5d4037;
+}
+
+.btn-outline:hover {
+  background: #efebe9;
+}

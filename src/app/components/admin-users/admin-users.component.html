@@ -1,0 +1,48 @@
+<div class="admin-layout">
+  <app-admin-sidebar #sidebar></app-admin-sidebar>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <button class="sidebar-burger" (click)="sidebar.toggleSidebar()" aria-label="Menu">☰</button>
+      <h1>Utilisateurs</h1>
+      <p>Liste des comptes enregistrés (informations de base uniquement).</p>
+    </header>
+
+    <div class="toolbar">
+      <a routerLink="/admin" class="btn btn-outline">Tableau de bord</a>
+    </div>
+
+    <div class="table-wrap" *ngIf="!loading; else loader">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nom complet</th>
+            <th>E-mail</th>
+            <th>Rôle</th>
+            <th class="text-right">Date d'inscription</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>{{ user.id }}</td>
+            <td>{{ user.fullName }}</td>
+            <td>{{ user.email }}</td>
+            <td><span class="badge" [class.admin-badge]="user.role === 'admin'">{{ user.role | titlecase }}</span></td>
+            <td class="text-right">{{ user.createdAt | date:'mediumDate' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #loader>
+      <p class="chargement">Chargement des utilisateurs...</p>
+    </ng-template>
+
+    <div class="empty" *ngIf="!loading && users.length === 0">
+      <p>Aucun utilisateur enregistré.</p>
+    </div>
+  </main>
+
+  <div class="sidebar-backdrop" [class.visible]="sidebar.isSidebarOpen" (click)="sidebar.closeSidebar()"></div>
+</div>

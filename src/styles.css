@@ -1,1 +1,36 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Global base styles - Furniture store aesthetic */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #3e2723; /* dark brown */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+  color: #3e2723;
+}
+
+.page-title {
+  font-size: 2rem;
+  color: #3e2723;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}

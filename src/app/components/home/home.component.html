@@ -1,0 +1,41 @@
+<section class="hero">
+  <div class="hero-content">
+    <h1>Meublez votre intérieur avec style</h1>
+    <p>Découvrez notre collection de meubles pour le salon, la salle à manger, la cuisine et la chambre.</p>
+    <a routerLink="/products" class="btn btn-primary">Voir le catalogue</a>
+  </div>
+</section>
+
+<section class="section" id="featured">
+  <div class="container">
+    <h2 class="section-title">Produits vedettes</h2>
+    <div class="product-grid" *ngIf="!loading; else loader">
+      <article class="product-card" *ngFor="let product of featuredProducts">
+        <img [src]="product.image" [alt]="product.name" class="product-image" />
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p class="product-category">{{ product.category }}</p>
+
+          <div class="product-footer">
+            <span class="product-price">{{ product.price | currency:'TND':'symbol':'1.2-2' }}</span>
+            <a [routerLink]="'/products/' + product.id" class="btn btn-outline">Détails</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <ng-template #loader>
+      <p class="chargement">Chargement des produits...</p>
+    </ng-template>
+  </div>
+</section>
+
+<section class="section bg-light" id="categories">
+  <div class="container">
+    <h2 class="section-title">Nos catégories</h2>
+    <div class="category-list">
+      <a *ngFor="let category of categories" routerLink="/products" [queryParams]="{ category }" class="category-chip">
+        {{ category | titlecase }}
+      </a>
+    </div>
+  </div>
+</section>

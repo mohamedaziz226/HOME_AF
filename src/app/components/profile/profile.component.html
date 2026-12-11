@@ -1,0 +1,36 @@
+<section class="section">
+  <div class="container" *ngIf="user; else notLoggedIn">
+    <h1 class="page-title">Mon profil</h1>
+
+    <div class="profile-card">
+      <div class="profile-field">
+        <span class="label">Nom complet</span>
+        <span class="value">{{ user.fullName }}</span>
+      </div>
+      <div class="profile-field">
+        <span class="label">E-mail</span>
+        <span class="value">{{ user.email }}</span>
+      </div>
+      <div class="profile-field">
+        <span class="label">Rôle</span>
+        <span class="value badge">{{ user.role | titlecase }}</span>
+      </div>
+      <div class="profile-field">
+        <span class="label">Membre depuis</span>
+        <span class="value">{{ user.createdAt | date:'mediumDate' }}</span>
+      </div>
+    </div>
+
+    <div class="profile-actions">
+      <a routerLink="/products" class="btn btn-outline">Retour au catalogue</a>
+      <a routerLink="/cart" class="btn btn-outline">Voir mon panier</a>
+    </div>
+  </div>
+
+  <ng-template #notLoggedIn>
+    <div class="empty">
+      <p>Vous devez être connecté pour accéder à votre profil.</p>
+      <a routerLink="/login" class="btn btn-primary">Se connecter</a>
+    </div>
+  </ng-template>
+</section>

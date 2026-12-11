@@ -1,0 +1,167 @@
+{
+  "users": [
+    {
+      "id": "3",
+      "fullName": "Fatima Zahra",
+      "email": "fatima@example.com",
+      "password": "customer123",
+      "role": "customer",
+      "createdAt": "2026-03-20T14:45:00Z"
+    },
+    {
+      "fullName": "mohamed aziz",
+      "email": "azizzeiri7@gmail.com",
+      "password": "123456",
+      "role": "customer",
+      "createdAt": "2026-12-08T22:01:43.954Z",
+      "id": "KhPgCb3xpM0"
+    },
+    {
+      "id": "2",
+      "fullName": "Admin User",
+      "email": "admin@gmail.com",
+      "password": "admin123",
+      "role": "admin",
+      "createdAt": "2024-01-01T00:00:00Z"
+    },
+    {
+      "fullName": "firas",
+      "email": "firas@gmail.com",
+      "password": "123456",
+      "role": "customer",
+      "createdAt": "2026-12-10T20:00:37.918Z",
+      "id": "PgoNvbwIAa8"
+    },
+    {
+      "fullName": "ahmed",
+      "email": "ahmed@gmail.com",
+      "password": "123456",
+      "role": "customer",
+      "createdAt": "2026-12-10T20:42:16.629Z",
+      "id": "0uz2bblfWMU"
+    },
+    {
+      "fullName": "ali",
+      "email": "ali@gmail.com",
+      "password": "123456",
+      "role": "customer",
+      "createdAt": "2026-12-11T07:38:33.113Z",
+      "id": "qWk8il_Wum8"
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "name": "Canapé d'angle Luigi",
+      "price": 2900,
+      "category": "Salon",
+      "image": "assets/images/salon/1.jpg",
+      "stock": 5
+    },
+    {
+      "id": "2",
+      "name": "Canapé capitonné Mario",
+      "price": 1450,
+      "category": "Salon",
+      "image": "assets/images/salon/2.jpg",
+      "stock": 8
+    },
+    {
+      "id": "3",
+      "name": "Salon moderne Oslo",
+      "price": 1050,
+      "category": "Salon",
+      "image": "assets/images/salon/3.jpg",
+      "stock": 12
+    },
+    {
+      "id": "4",
+      "name": "Colonne de rangement blanche",
+      "price": 3900,
+      "category": "Cuisine",
+      "image": "assets/images/cuisine/1.jpg",
+      "stock": 4
+    },
+    {
+      "id": "5",
+      "name": "Cuisine équipée bois et blanc",
+      "price": 2000,
+      "category": "Cuisine",
+      "image": "assets/images/cuisine/2.jpg",
+      "stock": 5
+    },
+    {
+      "id": "6",
+      "name": "Meuble mural de cuisine blanc",
+      "price": 520,
+      "category": "Cuisine",
+      "image": "assets/images/cuisine/3.jpg",
+      "stock": 10
+    },
+    {
+      "id": "7",
+      "name": "Lit king-size tête ondulée",
+      "price": 2600,
+      "category": "Chambre",
+      "image": "assets/images/chambre/1.jpg",
+      "stock": 6
+    },
+    {
+      "id": "8",
+      "name": "Lit capitonné Prestige",
+      "price": 310,
+      "category": "Chambre",
+      "image": "assets/images/chambre/2.jpg",
+      "stock": 15
+    },
+    {
+      "id": "9",
+      "name": "Armoire dressing bois et bleu",
+      "price": 1700,
+      "category": "Chambre",
+      "image": "assets/images/chambre/3.jpg",
+      "stock": 6
+    },
+    {
+      "id": "10",
+      "name": "Canapé bleu marine",
+      "price": 1800,
+      "category": "Salon",
+      "image": "assets/images/salon/4.jpg",
+      "stock": 7
+    },
+    {
+      "id": "11",
+      "name": "Salon d'angle beige",
+      "price": 1100,
+      "category": "Salon",
+      "image": "assets/images/salon/5.jpg",
+      "stock": 10
+    },
+    {
+      "id": "12",
+      "name": "Salon beige et verre",
+      "price": 650,
+      "category": "Salon",
+      "image": "assets/images/salon/6.jpg",
+      "stock": 12
+    },
+    {
+      "id": "13",
+      "name": "Cuisine blanche scandinave",
+      "price": 380,
+      "category": "Cuisine",
+      "image": "assets/images/cuisine/4.jpg",
+      "stock": 15
+    },
+    {
+      "id": "14",
+      "name": "Lit tête en bois, literie bleue",
+      "price": 1800,
+      "category": "Chambre",
+      "image": "assets/images/chambre/4.jpg",
+      "stock": 4
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

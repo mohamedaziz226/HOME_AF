@@ -1,0 +1,14 @@
+<aside class="admin-sidebar" [class.open]="isSidebarOpen">
+  <button class="sidebar-close" (click)="closeSidebar()" aria-label="Fermer le menu">×</button>
+  <div class="sidebar-brand">
+    <span class="brand-text">ADMIN</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Tableau de bord</a>
+    <a routerLink="/admin/products" routerLinkActive="active">Gestion des produits</a>
+    <a routerLink="/admin/users" routerLinkActive="active">Utilisateurs</a>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="btn-logout" (click)="logout()">Déconnexion</button>
+  </div>
+</aside>

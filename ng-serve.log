@@ -1,0 +1,99 @@
+- Building...
+
+Initial chunk files | Names         |  Raw size
+main.js             | main          | 148.22 kB | 
+polyfills.js        | polyfills     |  88.09 kB | 
+styles.css          | styles        | 545 bytes | 
+
+                    | Initial total | 236.84 kB
+
+Application bundle generation complete. [1.326 seconds]
+
+Watch mode enabled. Watching for file changes...
+  ➜  Local:   http://localhost:4200/
+  ➜  press h + enter to show help
+- Changes detected. Rebuilding...
+
+
+No output file changes.
+
+Application bundle generation complete. [0.194 seconds]
+
+- Changes detected. Rebuilding...
+
+
+No output file changes.
+
+Application bundle generation complete. [0.283 seconds]
+
+- Changes detected. Rebuilding...
+
+Initial chunk files | Names |  Raw size
+main.js             | main  | 148.22 kB | 
+
+Application bundle generation complete. [0.287 seconds]
+
+Page reload sent to client(s).
+- Changes detected. Rebuilding...
+
+Initial chunk files | Names |  Raw size
+main.js             | main  | 147.45 kB | 
+
+Application bundle generation complete. [0.122 seconds]
+
+Page reload sent to client(s).
+- Changes detected. Rebuilding...
+
+Initial chunk files | Names |  Raw size
+main.js             | main  | 147.45 kB | 
+
+Application bundle generation complete. [0.245 seconds]
+
+Page reload sent to client(s).
+- Changes detected. Rebuilding...
+
+Initial chunk files | Names |  Raw size
+main.js             | main  | 147.45 kB | 
+
+Application bundle generation complete. [0.146 seconds]
+
+Page reload sent to client(s).
+- Changes detected. Rebuilding...
+
+Initial chunk files | Names |  Raw size
+main.js             | main  | 147.45 kB | 
+
+Application bundle generation complete. [0.154 seconds]
+
+Page reload sent to client(s).
+- Changes detected. Rebuilding...
+
+Initial chunk files | Names |  Raw size
+main.js             | main  | 147.45 kB | 
+
+Application bundle generation complete. [0.134 seconds]
+
+Page reload sent to client(s).
+- Changes detected. Rebuilding...
+
+Initial chunk files | Names |  Raw size
+main.js             | main  | 147.45 kB | 
+
+Application bundle generation complete. [0.185 seconds]
+
+Page reload sent to client(s).
+- Changes detected. Rebuilding...
+
+Initial chunk files | Names |  Raw size
+main.js             | main  | 147.45 kB | 
+
+Application bundle generation complete. [0.094 seconds]
+
+Page reload sent to client(s).
+- Changes detected. Rebuilding...
+
+
+No output file changes.
+
+Application bundle generation complete. [0.173 seconds]
+

@@ -1,0 +1,107 @@
+/* Admin sidebar - layout responsive */
+.admin-sidebar {
+  width: 260px;
+  background: #3e2723;
+  color: #faf9f6;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  z-index: 900;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: transform 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* Desktop (>= 992px): sidebar toujours visible à côté du contenu */
+@media (min-width: 992px) {
+  .admin-sidebar {
+    transform: none !important;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  }
+  .sidebar-close { display: none; }
+}
+
+/* Mobile/tablette (< 992px): sidebar cachée par défaut, s'ouvre en overlay */
+@media (max-width: 991px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+  }
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-close {
+    display: block;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    color: #faf9f6;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    line-height: 1;
+  }
+}
+
+/* Éléments internes (inchangés) */
+.sidebar-brand {
+  padding: 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #5d4037;
+  background: #2c1e17;
+}
+.brand-text { color: #d7ccc8; }
+.sidebar-nav { flex: 1; padding: 1rem 0; }
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  color: #d7ccc8;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+  border-left: 3px solid transparent;
+}
+.sidebar-nav a:hover { background: #5d4037; color: #ffffff; }
+.sidebar-nav a.active { background: #5d4037; color: #ffffff; border-left-color: #d7ccc8; }
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid #5d4037;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+.btn-site {
+  display: block;
+  text-align: center;
+  padding: 0.6rem;
+  background: #5d4037;
+  color: #faf9f6;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid #8d6e63;
+}
+.btn-site:hover { background: #6e5a50; }
+.btn-logout {
+  display: block;
+  text-align: center;
+  padding: 0.6rem;
+  background: transparent;
+  color: #ef9a9a;
+  border: 1px solid #ef9a9a;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-logout:hover { background: #ef9a9a; color: #2c1e17; }

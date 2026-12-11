@@ -1,0 +1,27 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a class="logo" routerLink="/">HOME<span class="logo-accent">A&F</span></a>
+
+    <button class="menu-toggle" (click)="toggleMenu()" aria-label="Menu">
+      &#9776;
+    </button>
+
+    <div class="nav-links" [class.open]="isMenuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="isMenuOpen=false">Accueil</a>
+      <a routerLink="/products" routerLinkActive="active" (click)="isMenuOpen=false">Catalogue</a>
+
+      <!-- Customer-only links -->
+      <a *ngIf="authService.isLoggedIn()" routerLink="/cart" routerLinkActive="active" (click)="isMenuOpen=false">
+        Panier <span class="cart-badge">{{ cartCount }}</span>
+      </a>
+      <a *ngIf="authService.isLoggedIn()" routerLink="/profile" routerLinkActive="active" (click)="isMenuOpen=false">Mon compte</a>
+
+      <!-- Admin-only link -->
+      <a *ngIf="isAdmin()" routerLink="/admin" routerLinkActive="active" (click)="isMenuOpen=false">Tableau de bord admin</a>
+
+      <!-- Auth links -->
+      <a *ngIf="!authService.isLoggedIn()" routerLink="/login" (click)="isMenuOpen=false">Connexion</a>
+      <a *ngIf="authService.isLoggedIn()" (click)="logout()" (click)="isMenuOpen=false">Déconnexion</a>
+    </div>
+  </div>
+</nav>

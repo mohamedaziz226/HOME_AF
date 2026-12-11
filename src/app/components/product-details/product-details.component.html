@@ -1,0 +1,38 @@
+<section class="section">
+  <div class="container" *ngIf="!loading; else loader">
+
+    <!-- Not found -->
+    <div class="empty" *ngIf="notFound">
+      <h2>Produit introuvable</h2>
+      <button type="button" class="btn btn-primary" (click)="goBack()">Retour au catalogue</button>
+    </div>
+
+    <!-- Product detail -->
+    <div class="product-detail" *ngIf="product; else loader">
+      <div class="detail-image">
+        <img [src]="product.image" [alt]="product.name" />
+      </div>
+      <div class="detail-info">
+        <a routerLink="/products" class="btn-back">&larr; Retour au catalogue</a>
+        <h1>{{ product.name }}</h1>
+        <p class="category">{{ product.category | titlecase }}</p>
+
+        <div class="price-box">
+          <span class="price">{{ product.price | currency:'TND':'symbol':'1.2-2' }}</span>
+          <span class="stock" [class.low-stock]="product.stock <= 3">
+            En stock : {{ product.stock }}
+          </span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-add" (click)="addToCart()">
+            {{ addedToCart ? 'Ajouté !' : 'Ajouter au panier' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #loader>
+    <p class="chargement">Chargement du produit...</p>
+  </ng-template>
+</section>

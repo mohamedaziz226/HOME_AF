@@ -1,0 +1,57 @@
+<section class="section">
+  <div class="container">
+    <h1 class="page-title">Catalogue de meubles</h1>
+
+    <!-- Search + category filter -->
+    <div class="filters">
+      <div class="search-box">
+        <input
+          type="text"
+          placeholder="Rechercher un meuble par nom..."
+          [(ngModel)]="searchTerm"
+          (input)="applyFilters()"
+        />
+        <button type="button" class="btn-clear" *ngIf="searchTerm" (click)="clearSearch()">Effacer</button>
+      </div>
+
+      <div class="category-filter">
+        <label for="category">Catégorie&nbsp;:</label>
+        <select id="category" [(ngModel)]="selectedCategory" (change)="onCategoryChange(selectedCategory)">
+          <option value="">Toutes les catégories</option>
+          <option *ngFor="let category of categories" [value]="category">
+            {{ category | titlecase }}
+          </option>
+        </select>
+      </div>
+
+      <div class="results-count">
+        {{ filteredProducts.length }} produit{{ filteredProducts.length > 1 ? 's' : '' }}
+      </div>
+    </div>
+
+    <!-- Product grid -->
+    <div class="product-grid" *ngIf="!loading; else loader">
+      <article class="product-card" *ngFor="let product of filteredProducts">
+        <img [src]="product.image" [alt]="product.name" class="product-image" />
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p class="product-category">{{ product.category | titlecase }}</p>
+
+          <div class="product-footer">
+            <span class="product-price">{{ product.price | currency:'TND':'symbol':'1.2-2' }}</span>
+            <a [routerLink]="'/products/' + product.id" class="btn btn-primary">Détails</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <ng-template #loader>
+      <p class="chargement">Chargement du catalogue...</p>
+    </ng-template>
+
+    <div class="empty" *ngIf="!loading && filteredProducts.length === 0">
+      <p>Aucun produit ne correspond à votre recherche.</p>
+      <button type="button" class="btn btn-outline" (click)="clearSearch()">Voir tous les produits</button>
+    </div>
+  </div>
+</section>

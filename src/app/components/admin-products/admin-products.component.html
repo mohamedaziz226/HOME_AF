@@ -1,0 +1,101 @@
+<div class="admin-layout">
+  <app-admin-sidebar #sidebar></app-admin-sidebar>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <button class="sidebar-burger" (click)="sidebar.toggleSidebar()" aria-label="Menu">☰</button>
+      <h1>Gestion des produits</h1>
+      <p>Ajoutez, modifiez ou supprimez des meubles du catalogue.</p>
+    </header>
+
+    <div class="alert" *ngIf="message" [class.alert-error]="messageType === 'error'" [class.alert-success]="messageType === 'success'">
+      {{ message }}
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" (click)="startAdd()">
+        {{ editId ? 'Annuler l\'édition' : '+ Ajouter un produit' }}
+      </button>
+      <a routerLink="/admin" class="btn btn-outline">Tableau de bord</a>
+    </div>
+
+    <!-- Products table -->
+    <div class="table-wrap" *ngIf="!loading; else loader">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Nom</th>
+            <th>Catégorie</th>
+            <th class="text-right">Prix</th>
+            <th class="text-center">Stock</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of products">
+            <td><img [src]="product.image" [alt]="product.name" class="admin-thumb" /></td>
+            <td [class.editing]="isEditing(product.id)">{{ product.name }}</td>
+            <td>{{ product.category }}</td>
+            <td class="text-right">{{ product.price | currency:'TND':'symbol':'1.2-2' }}</td>
+            <td class="text-center">{{ product.stock }}</td>
+            <td class="text-center">
+              <button type="button" class="btn btn-outline btn-sm" (click)="startEdit(product)">Modifier</button>
+              <button type="button" class="btn btn-danger btn-sm" (click)="deleteProduct(product.id)">Supprimer</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #loader>
+      <p class="chargement">Chargement des produits...</p>
+    </ng-template>
+
+    <!-- Add / Edit form -->
+    <div class="product-form">
+      <h2>{{ editId ? 'Modifier le produit' : 'Ajouter un produit' }}</h2>
+      <form #productForm="ngForm" (ngSubmit)="save()" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nom du produit</label>
+            <input type="text" name="name" [(ngModel)]="form.name" required placeholder="Canapé Luigi" />
+          </div>
+          <div class="form-group">
+            <label>Catégorie</label>
+            <input type="text" name="category" [(ngModel)]="form.category" required list="categoryList" placeholder="Sofas" />
+            <datalist id="categoryList">
+              <option *ngFor="let c of categories">{{ c }}</option>
+            </datalist>
+          </div>
+        </div>
+
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prix (€)</label>
+            <input type="number" name="price" [(ngModel)]="form.price" required min="0" step="0.01" placeholder="899.99" />
+          </div>
+          <div class="form-group">
+            <label>Stock</label>
+            <input type="number" name="stock" [(ngModel)]="form.stock" required min="0" placeholder="5" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>URL de l'image</label>
+          <input type="text" name="image" [(ngModel)]="form.image" required placeholder="assets/images/images (1).jpg" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">{{ editId ? 'Enregistrer les modifications' : 'Ajouter le produit' }}</button>
+          <button type="button" class="btn btn-outline" (click)="editId ? startAdd() : resetForm()">
+            {{ editId ? 'Annuler' : 'Réinitialiser' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div class="sidebar-backdrop" [class.visible]="sidebar.isSidebarOpen" (click)="sidebar.closeSidebar()"></div>
+</div>
